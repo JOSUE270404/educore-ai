@@ -2,7 +2,7 @@
 
 Aplicación web que integra **Google Gemini** para apoyar el estudio: un chat académico con contexto y una **Biblioteca inteligente** que analiza documentos PDF, DOCX y PPTX para generar resúmenes, cuestionarios de 10 preguntas, guías de estudio y respuestas basadas únicamente en el documento.
 
-**Aplicación publicada:** https://educore-ai-eight.vercel.app
+**Aplicación publicada:** https://educore-ai-eight.vercel.app · **Código:** https://github.com/JOSUE270404/educore-ai
 
 Proyecto de la asignatura *Desarrollo de Aplicaciones Web Inteligentes* — Josué Nahum Alcántara Granados, ITGAM.
 
