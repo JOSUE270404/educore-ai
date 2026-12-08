@@ -1,0 +1,368 @@
+{
+  "base": "https://educore-ai-eight.vercel.app",
+  "date": "2026-12-08T07:17:07.569Z",
+  "passed": 36,
+  "total": 36,
+  "results": [
+    {
+      "id": "P01",
+      "area": "Servidor",
+      "input": "GET /api/health",
+      "expected": "200 y status ok",
+      "actual": "200 status=ok modelo=gemini-3.5-flash-lite límite=4 MB",
+      "pass": true,
+      "ms": 505,
+      "note": ""
+    },
+    {
+      "id": "P02",
+      "area": "Interfaz",
+      "input": "GET / (página principal)",
+      "expected": "200 HTML de EDUCORE AI",
+      "actual": "200, 10416 caracteres",
+      "pass": true,
+      "ms": 300,
+      "note": ""
+    },
+    {
+      "id": "P03",
+      "area": "Optimización",
+      "input": "GET /styles.css con gzip",
+      "expected": "Respuesta comprimida (Content-Encoding: gzip)",
+      "actual": "encoding=gzip, cache-control=public, max-age=0, must-revalidate, 16876 bytes sin comprimir",
+      "pass": true,
+      "ms": 202,
+      "note": ""
+    },
+    {
+      "id": "P04",
+      "area": "Seguridad",
+      "input": "Búsqueda de la API Key en archivos públicos",
+      "expected": "La clave no aparece en el frontend",
+      "actual": "No aparece en ningún archivo de public/",
+      "pass": true,
+      "ms": null,
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "area": "Chat",
+      "input": "Mensaje vacío",
+      "expected": "400 con mensaje claro",
+      "actual": "400: Escribe una pregunta.",
+      "pass": true,
+      "ms": 196,
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "area": "Chat",
+      "input": "JSON mal formado",
+      "expected": "400 con mensaje claro",
+      "actual": "400: La solicitud no tiene un formato JSON válido.",
+      "pass": true,
+      "ms": 201,
+      "note": ""
+    },
+    {
+      "id": "P07",
+      "area": "Chat",
+      "input": "¿Qué es una API REST? Explícalo en 3 líneas.",
+      "expected": "200 con respuesta generada por Gemini",
+      "actual": "200: ¡Hola! Con gusto te explico este concepto de forma muy breve: Una **API REST** es un conjunto de reglas que permite que diferentes sistemas ",
+      "pass": true,
+      "ms": 1027,
+      "note": "Intentos Gemini: 1"
+    },
+    {
+      "id": "P08",
+      "area": "Chat",
+      "input": "Contexto: 'Estudio redes' → '¿Qué materia te dije que estudio?'",
+      "expected": "Recuerda 'redes' por el historial",
+      "actual": "200: Estás estudiando la materia de Redes.",
+      "pass": true,
+      "ms": 1836,
+      "note": ""
+    },
+    {
+      "id": "P09",
+      "area": "Validación",
+      "input": "Analizar sin archivo",
+      "expected": "400 'Selecciona un documento'",
+      "actual": "400: Selecciona un documento antes de continuar.",
+      "pass": true,
+      "ms": 184,
+      "note": ""
+    },
+    {
+      "id": "P10",
+      "area": "Validación",
+      "input": "Archivo .txt",
+      "expected": "415 formato no permitido",
+      "actual": "415: Formato no permitido. Utiliza PDF, DOCX o PPTX.",
+      "pass": true,
+      "ms": 333,
+      "note": ""
+    },
+    {
+      "id": "P11",
+      "area": "Validación",
+      "input": "PDF vacío (0 bytes)",
+      "expected": "422 archivo vacío",
+      "actual": "422: El archivo está vacío.",
+      "pass": true,
+      "ms": 369,
+      "note": ""
+    },
+    {
+      "id": "P12",
+      "area": "Validación",
+      "input": "Texto plano renombrado a .pdf",
+      "expected": "422 PDF no válido",
+      "actual": "422: El archivo no es un PDF válido o está dañado.",
+      "pass": true,
+      "ms": 198,
+      "note": ""
+    },
+    {
+      "id": "P13",
+      "area": "Validación",
+      "input": "PDF de 5 MB (supera el límite)",
+      "expected": "413 supera el límite",
+      "actual": "413: undefined",
+      "pass": true,
+      "ms": 6025,
+      "note": ""
+    },
+    {
+      "id": "P14",
+      "area": "Validación",
+      "input": "PDF sin texto (escaneado/vacío)",
+      "expected": "422 no hay suficiente texto",
+      "actual": "422: No se encontró suficiente texto en el documento. Si es un PDF escaneado (imagen), necesita OCR.",
+      "pass": true,
+      "ms": 609,
+      "note": ""
+    },
+    {
+      "id": "P15",
+      "area": "Validación",
+      "input": "Tarea inexistente",
+      "expected": "400 operación no válida",
+      "actual": "400: La operación solicitada no es válida.",
+      "pass": true,
+      "ms": 201,
+      "note": ""
+    },
+    {
+      "id": "P16",
+      "area": "Validación",
+      "input": "Tarea 'pregunta' sin pregunta",
+      "expected": "400 escribe la pregunta",
+      "actual": "400: Escribe la pregunta que deseas realizar.",
+      "pass": true,
+      "ms": 207,
+      "note": ""
+    },
+    {
+      "id": "P17",
+      "area": "Biblioteca PDF",
+      "input": "fotosintesis.pdf → Resumen",
+      "expected": "200 con resumen basado en el documento",
+      "actual": "200: 910 caracteres, 1 página(s) | Hola. Soy EDUCORE AI, tu tutor académico universitario. A continuación, presento el resumen académico estructurado basándome exclusivamente ",
+      "pass": true,
+      "ms": 2024,
+      "note": "Extracción 14 ms, Gemini 1814 ms"
+    },
+    {
+      "id": "P18",
+      "area": "Biblioteca PDF",
+      "input": "fotosintesis.pdf → Cuestionario",
+      "expected": "200 con exactamente 10 preguntas",
+      "actual": "200: 10 preguntas detectadas",
+      "pass": true,
+      "ms": 4542,
+      "note": "Intentos Gemini: 1"
+    },
+    {
+      "id": "P19",
+      "area": "Biblioteca PDF",
+      "input": "fotosintesis.pdf → Guía de estudio",
+      "expected": "200 con guía organizada",
+      "actual": "200: ¡Hola! Soy **EDUCORE AI**, tu tutor académico universitario. A continuación, presento la guía de estudio basada exclusivamente en el documen",
+      "pass": true,
+      "ms": 2238,
+      "note": ""
+    },
+    {
+      "id": "P20",
+      "area": "Biblioteca PDF",
+      "input": "fotosintesis.pdf → Pregunta: \"¿En qué parte del cloroplasto ocurre el ciclo de Calvin?\"",
+      "expected": "Respuesta correcta tomada del documento",
+      "actual": "200: Hola, soy EDUCORE AI. Con base en el documento proporcionado, aquí tienes la respuesta a tu pregunta: El ciclo de Calvin (también conocido c",
+      "pass": true,
+      "ms": 7574,
+      "note": ""
+    },
+    {
+      "id": "P21",
+      "area": "Biblioteca PDF",
+      "input": "fotosintesis.pdf → Pregunta fuera del documento: \"¿Cuál es la capital de Australia?\"",
+      "expected": "Indica que el documento no contiene la información",
+      "actual": "200: El documento no contiene información suficiente para responder esta pregunta.",
+      "pass": true,
+      "ms": 849,
+      "note": ""
+    },
+    {
+      "id": "P22",
+      "area": "Biblioteca DOCX",
+      "input": "modelo-osi.docx → Resumen",
+      "expected": "200 con resumen basado en el documento",
+      "actual": "200: 1041 caracteres, documento Word | ¡Hola! Soy EDUCORE AI, tu tutor académico universitario. A continuación, presento el resumen académico estructurado basándome exclusivamente",
+      "pass": true,
+      "ms": 10202,
+      "note": "Extracción 27 ms, Gemini 9959 ms"
+    },
+    {
+      "id": "P23",
+      "area": "Biblioteca DOCX",
+      "input": "modelo-osi.docx → Cuestionario",
+      "expected": "200 con exactamente 10 preguntas",
+      "actual": "200: 10 preguntas detectadas",
+      "pass": true,
+      "ms": 3788,
+      "note": "Intentos Gemini: 1"
+    },
+    {
+      "id": "P24",
+      "area": "Biblioteca DOCX",
+      "input": "modelo-osi.docx → Guía de estudio",
+      "expected": "200 con guía organizada",
+      "actual": "200: ¡Hola! Soy EDUCORE AI, tu tutor académico universitario. A continuación, presento la guía de estudio basada exclusivamente en el documento p",
+      "pass": true,
+      "ms": 11559,
+      "note": ""
+    },
+    {
+      "id": "P25",
+      "area": "Biblioteca DOCX",
+      "input": "modelo-osi.docx → Pregunta: \"¿Qué diferencia hay entre TCP y UDP?\"",
+      "expected": "Respuesta correcta tomada del documento",
+      "actual": "200: Basándonos en el documento, la diferencia entre TCP y UDP (pertenecientes a la Capa 4, Transporte) es la siguiente: * **TCP** es confiable y",
+      "pass": true,
+      "ms": 9111,
+      "note": ""
+    },
+    {
+      "id": "P26",
+      "area": "Biblioteca DOCX",
+      "input": "modelo-osi.docx → Pregunta fuera del documento: \"¿Quién ganó el mundial de futbol de 2010?\"",
+      "expected": "Indica que el documento no contiene la información",
+      "actual": "200: El documento no contiene información suficiente para responder esta pregunta.",
+      "pass": true,
+      "ms": 7352,
+      "note": ""
+    },
+    {
+      "id": "P27",
+      "area": "Biblioteca PPTX",
+      "input": "normalizacion.pptx → Resumen",
+      "expected": "200 con resumen basado en el documento",
+      "actual": "200: 668 caracteres, 5 diapositiva(s) | ¡Hola! A continuación, presento el resumen académico estructurado a partir exclusivamente del **DOCUMENTO** proporcionado. --- ### **Resumen",
+      "pass": true,
+      "ms": 1952,
+      "note": "Extracción 5 ms, Gemini 1381 ms"
+    },
+    {
+      "id": "P28",
+      "area": "Biblioteca PPTX",
+      "input": "normalizacion.pptx → Cuestionario",
+      "expected": "200 con exactamente 10 preguntas",
+      "actual": "200: 10 preguntas detectadas",
+      "pass": true,
+      "ms": 5627,
+      "note": "Intentos Gemini: 1"
+    },
+    {
+      "id": "P29",
+      "area": "Biblioteca PPTX",
+      "input": "normalizacion.pptx → Guía de estudio",
+      "expected": "200 con guía organizada",
+      "actual": "200: ¡Hola! Soy **EDUCORE AI**, tu tutor académico universitario. A continuación, te presento la guía de estudio basada exclusivamente en el docu",
+      "pass": true,
+      "ms": 2251,
+      "note": ""
+    },
+    {
+      "id": "P30",
+      "area": "Biblioteca PPTX",
+      "input": "normalizacion.pptx → Pregunta: \"¿Qué elimina la segunda forma normal?\"",
+      "expected": "Respuesta correcta tomada del documento",
+      "actual": "200: Según el documento, la segunda forma normal elimina las dependencias parciales (\"Elimina dependencias parciales\").",
+      "pass": true,
+      "ms": 3484,
+      "note": ""
+    },
+    {
+      "id": "P31",
+      "area": "Biblioteca PPTX",
+      "input": "normalizacion.pptx → Pregunta fuera del documento: \"¿Cuál es el precio de una licencia de Oracle?\"",
+      "expected": "Indica que el documento no contiene la información",
+      "actual": "200: El documento no contiene información suficiente para responder esta pregunta.",
+      "pass": true,
+      "ms": 918,
+      "note": ""
+    },
+    {
+      "id": "P32",
+      "area": "Optimización",
+      "input": "Repetir fotosintesis.pdf → Resumen (misma solicitud)",
+      "expected": "Respuesta desde caché, sin llamar a Gemini",
+      "actual": "200: cached=true",
+      "pass": true,
+      "ms": 204,
+      "note": ""
+    },
+    {
+      "id": "P33",
+      "area": "Biblioteca PDF real",
+      "input": "real.pdf → Resumen",
+      "expected": "200 con resumen del documento real",
+      "actual": "200: 10919 caracteres, 7 página(s) | Como tutor académico universitario, presento a continuación el resumen estructurado del reporte técnico de avance proporcionado, organizado ",
+      "pass": true,
+      "ms": 3154,
+      "note": ""
+    },
+    {
+      "id": "P34",
+      "area": "Robustez",
+      "input": "Gemini simulado: 503, 503 y luego éxito",
+      "expected": "Se recupera al 3er intento",
+      "actual": "intentos=3, llamadas=3",
+      "pass": true,
+      "ms": 4534,
+      "note": ""
+    },
+    {
+      "id": "P35",
+      "area": "Robustez",
+      "input": "Gemini simulado: 503 permanente",
+      "expected": "Máximo 3 intentos y mensaje claro (503)",
+      "actual": "llamadas=3, HTTP 503: Gemini está temporalmente saturado después de varios intentos. Espera un momento y vuelve a intentarlo.",
+      "pass": true,
+      "ms": 4505,
+      "note": ""
+    },
+    {
+      "id": "P36",
+      "area": "Seguridad",
+      "input": "25 solicitudes seguidas a /api/chat",
+      "expected": "Respuestas 429 al superar el límite",
+      "actual": "13 de 25 bloqueadas con 429",
+      "pass": true,
+      "ms": 5692,
+      "note": ""
+    }
+  ]
+}

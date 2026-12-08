@@ -1,0 +1,134 @@
+{
+  "base": "http://localhost:3001",
+  "date": "2026-12-08T06:44:47.291Z",
+  "gzip": [
+    {
+      "file": "index.html",
+      "original": 10551,
+      "gzip": 3813,
+      "saving": 64,
+      "header": "gzip",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "file": "styles.css",
+      "original": 16877,
+      "gzip": 5044,
+      "saving": 70,
+      "header": "gzip",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "file": "app.js",
+      "original": 8704,
+      "gzip": 3061,
+      "saving": 65,
+      "header": "gzip",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "file": "library.js",
+      "original": 9559,
+      "gzip": 3514,
+      "saving": 63,
+      "header": "gzip",
+      "cache": "public, max-age=3600"
+    },
+    {
+      "file": "markdown.js",
+      "original": 3436,
+      "gzip": 1206,
+      "saving": 65,
+      "header": "gzip",
+      "cache": "public, max-age=3600"
+    }
+  ],
+  "gzipTotal": {
+    "original": 49127,
+    "gzip": 16638,
+    "saving": 66
+  },
+  "context": {
+    "messagesInConversation": 30,
+    "messagesSent": 12,
+    "charsFull": 39455,
+    "charsSent": 15011,
+    "saving": 62
+  },
+  "chatLatency": {
+    "samples": [
+      {
+        "prompt": "¿Qué es HTML?",
+        "status": 200,
+        "ms": 6359,
+        "attempts": 1
+      },
+      {
+        "prompt": "¿Qué es CSS?",
+        "status": 200,
+        "ms": 921,
+        "attempts": 1
+      },
+      {
+        "prompt": "¿Qué es una variable en programación?",
+        "status": 200,
+        "ms": 8093,
+        "attempts": 1
+      },
+      {
+        "prompt": "¿Qué es una base de datos?",
+        "status": 200,
+        "ms": 814,
+        "attempts": 1
+      },
+      {
+        "prompt": "¿Qué es un algoritmo?",
+        "status": 200,
+        "ms": 9219,
+        "attempts": 1
+      }
+    ],
+    "avgMs": 5081,
+    "minMs": 814,
+    "maxMs": 9219
+  },
+  "cache": {
+    "firstMs": 6550,
+    "firstCached": false,
+    "secondMs": 6,
+    "secondCached": true,
+    "faster": 1092
+  },
+  "extraction": [
+    {
+      "fmt": "PDF",
+      "file": "fotosintesis.pdf",
+      "extractMs": 26.2,
+      "cachedExtractMs": 0,
+      "geminiMs": 6278,
+      "chars": 910,
+      "units": "1 página(s)",
+      "status": 200
+    },
+    {
+      "fmt": "DOCX",
+      "file": "modelo-osi.docx",
+      "extractMs": 7.6,
+      "cachedExtractMs": 0,
+      "geminiMs": 4978,
+      "chars": 1041,
+      "units": "documento Word",
+      "status": 200
+    },
+    {
+      "fmt": "PPTX",
+      "file": "normalizacion.pptx",
+      "extractMs": 2.3,
+      "cachedExtractMs": 0,
+      "geminiMs": 895,
+      "chars": 668,
+      "units": "5 diapositiva(s)",
+      "status": 200
+    }
+  ]
+}

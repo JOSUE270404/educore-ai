@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="EDUCORE AI, tu asistente académico inteligente.">
+  <title>EDUCORE AI | Asistente Académico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237357e8'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EE%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div><strong>EDUCORE<span> AI</span></strong><small>ASISTENTE ACADÉMICO</small></div>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> Nueva conversación</button>
+      <div class="side-label">ESPACIO DE TRABAJO</div>
+      <button class="nav-item active" data-view="chat"><span>◈</span> Asistente IA</button>
+      <button class="nav-item" data-view="subjects"><span>▤</span> Materias</button>
+      <button class="nav-item" data-view="resources"><span>✧</span> Recursos educativos</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Historial</button>
+      <button class="nav-item" data-view="about"><span>ⓘ</span> Acerca de</button>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Aprende a tu ritmo</strong><p>Pregunta, explora y fortalece tus conocimientos.</p></div>
+        <div class="profile"><div class="avatar">EA</div><div><strong>Estudiante</strong><small>Sesión local</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div><span class="crumb">Espacio de aprendizaje</span><span class="crumb-sep"> / </span><strong id="pageTitle">Asistente IA</strong></div>
+        <div class="top-actions"><span class="status" id="systemStatus" role="status"><i></i><span> Verificando sistema…</span></span><button class="icon-btn" id="clearChat" title="Nueva conversación" aria-label="Nueva conversación">↻</button></div>
+      </header>
+
+      <section class="content" id="chatView">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span>✦</span> INTELIGENCIA ARTIFICIAL PARA TU APRENDIZAJE</div>
+          <h1>Hola, ¿qué vamos a<br><em>aprender hoy?</em></h1>
+          <p class="welcome-copy">Soy EDUCORE, tu asistente académico. Estoy aquí para ayudarte a comprender temas, resolver dudas y organizar tu aprendizaje.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="Explícame qué es una API REST con un ejemplo sencillo."><span class="suggestion-icon violet">⌘</span><strong>Comprender un tema</strong><small>Explicaciones claras y ejemplos</small><b>↗</b></button>
+            <button class="suggestion" data-prompt="Ayúdame a crear un plan de estudio para esta semana."><span class="suggestion-icon blue">▦</span><strong>Organizar mi estudio</strong><small>Planifica tareas y objetivos</small><b>↗</b></button>
+            <button class="suggestion" data-prompt="Hazme cinco preguntas para practicar programación web."><span class="suggestion-icon amber">✎</span><strong>Practicar conocimientos</strong><small>Ejercicios y autoevaluación</small><b>↗</b></button>
+            <button class="suggestion" data-prompt="Recomiéndame recursos para aprender JavaScript desde cero."><span class="suggestion-icon green">⌕</span><strong>Encontrar recursos</strong><small>Rutas y materiales educativos</small><b>↗</b></button>
+          </div>
+          <button class="library-banner" type="button" data-goto="resources"><span class="library-banner-icon">⇪</span><span><strong>¿Tienes un PDF, Word o PowerPoint?</strong><small>Súbelo a la Biblioteca inteligente y obtén un resumen, un cuestionario de 10 preguntas o una guía de estudio.</small></span><b>→</b></button>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="content secondary-view hidden" id="subjectsView">
+        <div class="section-heading"><div class="eyebrow">TU ESPACIO ACADÉMICO</div><h2>Explora tus materias</h2><p>Selecciona un área para iniciar una consulta con EDUCORE.</p></div>
+        <div class="tile-grid">
+          <button class="subject-tile" data-subject="Matemáticas"><span>∑</span><strong>Matemáticas</strong><small>Razonamiento y resolución de problemas</small></button>
+          <button class="subject-tile" data-subject="Programación"><span>{ }</span><strong>Programación</strong><small>Lógica, algoritmos y desarrollo</small></button>
+          <button class="subject-tile" data-subject="Bases de datos"><span>▤</span><strong>Bases de datos</strong><small>SQL, modelos y administración</small></button>
+          <button class="subject-tile" data-subject="Redes"><span>⌘</span><strong>Redes</strong><small>Conectividad y protocolos</small></button>
+          <button class="subject-tile" data-subject="Inglés"><span>文</span><strong>Inglés</strong><small>Gramática, vocabulario y práctica</small></button>
+          <button class="subject-tile" data-subject="Ciencias"><span>⚗</span><strong>Ciencias</strong><small>Conceptos y pensamiento científico</small></button>
+        </div>
+        <p class="notice">Estas áreas son ejemplos iniciales. Se pueden adaptar al plan de estudios de tu institución.</p>
+      </section>
+
+      <section class="content secondary-view hidden" id="resourcesView">
+        <div class="section-heading"><div class="eyebrow">APRENDIZAJE CONTINUO</div><h2>Recursos educativos</h2><p>Solicita a la IA una ruta de aprendizaje según tu nivel y tus objetivos.</p></div>
+        <div class="resource-panel"><div class="resource-symbol">✧</div><div><strong>Diseña tu ruta de aprendizaje</strong><p>Indica qué quieres aprender y cuánto tiempo tienes disponible.</p><button class="primary-btn" data-prompt="Crea una ruta de aprendizaje de JavaScript de cuatro semanas para principiantes, con objetivos y ejercicios.">Crear ruta con IA <span>→</span></button></div></div>
+        <div class="resource-panel"><div class="resource-symbol blue-bg">▣</div><div><strong>Recomendación de materiales</strong><p>Obtén ideas de libros, documentación, videos y ejercicios.</p><button class="secondary-btn" data-prompt="Recomiéndame recursos gratuitos y confiables para aprender desarrollo web, organizados por nivel.">Recomendar recursos <span>→</span></button></div></div>
+      </section>
+
+      <section class="content secondary-view hidden" id="historyView">
+        <div class="section-heading"><div class="eyebrow">CONSULTAS ANTERIORES</div><h2>Tu historial</h2><p>Las conversaciones se guardan solo en este navegador (localStorage); no se envían a ninguna base de datos.</p><button class="secondary-btn hidden" id="clearHistory" type="button">Borrar historial</button></div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <section class="content secondary-view hidden" id="aboutView">
+        <div class="section-heading"><div class="eyebrow">INFORMACIÓN DEL PROYECTO</div><h2>Acerca de EDUCORE AI</h2><p>Asistente académico inteligente desarrollado como proyecto de la asignatura Desarrollo de Aplicaciones Web Inteligentes.</p></div>
+        <div class="about-grid">
+          <article class="about-card"><h3>¿Qué hace?</h3><ul><li><strong>Asistente IA:</strong> responde dudas académicas con explicaciones y ejemplos, recordando el contexto reciente de la conversación.</li><li><strong>Biblioteca inteligente:</strong> lee archivos PDF, DOCX y PPTX y genera un resumen, un cuestionario de 10 preguntas, una guía de estudio o responde preguntas usando solo el documento.</li><li><strong>Materias y recursos:</strong> accesos rápidos para iniciar consultas por área.</li><li><strong>Historial:</strong> guarda tus conversaciones en este navegador.</li></ul></article>
+          <article class="about-card"><h3>Tecnologías</h3><ul><li>Frontend: HTML, CSS y JavaScript.</li><li>Backend: Node.js + Express.</li><li>IA: Google Gemini (<span id="aboutModel">modelo configurado en el servidor</span>) mediante el SDK <code>@google/genai</code>.</li><li>Documentos: pdf-parse, mammoth y adm-zip.</li><li>Despliegue: Vercel (funciones serverless + CDN).</li></ul></article>
+          <article class="about-card"><h3>Privacidad y límites</h3><ul><li>La API Key solo existe en el servidor; el navegador nunca la recibe.</li><li>Los documentos se procesan en memoria y no se guardan.</li><li>Las respuestas de la IA son orientativas: verifica la información importante con fuentes oficiales.</li><li>No está conectado a sistemas escolares (horarios, calificaciones).</li></ul></article>
+          <article class="about-card"><h3>Créditos</h3><p><strong>Desarrollo:</strong> Josué Nahum Alcántara Granados</p><p>Ingeniería en Tecnologías de la Información y Comunicaciones<br>Instituto Tecnológico de Gustavo A. Madero (ITGAM) · 2026</p></article>
+        </div>
+      </section>
+
+      <div class="composer-wrap" id="composerWrap">
+        <form class="composer" id="chatForm">
+          <textarea id="promptInput" rows="1" placeholder="Escribe tu pregunta académica..." maxlength="2000"></textarea>
+          <div class="composer-bottom"><span><kbd>Enter</kbd> para enviar · <kbd>Shift + Enter</kbd> para nueva línea</span><button class="send-btn" type="submit" id="sendBtn" aria-label="Enviar pregunta">↑</button></div>
+        </form>
+        <p class="disclaimer">EDUCORE AI puede cometer errores. Verifica la información académica importante con fuentes oficiales.</p>
+      </div>
+    </main>
+  </div>
+  <script src="/markdown.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/library.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "educore-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Asistente virtual académico con IA generativa",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node pruebas/run-tests.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.32.0",
+    "@napi-rs/canvas": "^0.1.80",
+    "adm-zip": "^0.6.1",
+    "compression": "^1.8.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
