@@ -1,86 +1,89 @@
 // Biblioteca inteligente: análisis de documentos PDF, DOCX y PPTX con Gemini.
 document.addEventListener("DOMContentLoaded", () => {
-  const resources = document.getElementById("resourcesView");
-  if (!resources) return;
+  const view = document.getElementById("libraryView");
+  if (!view) return;
 
   const ALLOWED = [".pdf", ".docx", ".pptx"];
   const REQUEST_TIMEOUT_MS = 90000;
   let maxUploadMB = 4;
+  const TASKS = [
+    ["summary", "Resumen académico", "Ideas clave, conceptos y conclusiones"],
+    ["quiz", "Cuestionario", "10 preguntas de opción múltiple con respuestas"],
+    ["guide", "Guía de estudio", "Temas, definiciones y preguntas de repaso"],
+    ["question", "Preguntar", "Respuestas usando solo el documento"]
+  ];
 
-  const library = document.createElement("section");
+  const library = document.createElement("div");
   library.className = "library-module";
   library.id = "library";
   library.innerHTML = `
-    <div class="library-heading">
-      <div>
-        <div class="eyebrow">INTELIGENCIA DOCUMENTAL</div>
-        <h2>Biblioteca inteligente</h2>
-        <p>Estudia tus propios materiales con ayuda de EDUCORE AI.</p>
-      </div>
-      <div class="library-icon" aria-hidden="true">✧</div>
+    <div class="section-heading">
+      <h1>Biblioteca inteligente</h1>
+      <p>Sube tus apuntes, lecturas o diapositivas y EDUCORE los convierte en material de estudio.</p>
     </div>
+    <div class="library-layout">
+      <form id="documentForm" class="document-form panel" novalidate>
+        <label class="upload-zone" for="documentFile" id="uploadZone">
+          <svg class="upload-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+          <strong>Elige o arrastra tu archivo</strong>
+          <span>PDF, DOCX o PPTX</span>
+          <small id="uploadLimit">Máximo ${maxUploadMB} MB · el PDF debe tener texto seleccionable</small>
+          <input id="documentFile" type="file" accept=".pdf,.docx,.pptx">
+        </label>
+        <div class="selected-file" id="selectedFile">Ningún documento seleccionado</div>
 
-    <form id="documentForm" class="document-form" novalidate>
-      <label class="upload-zone" for="documentFile" id="uploadZone">
-        <span class="upload-icon" aria-hidden="true">↑</span>
-        <strong>Selecciona tu material académico</strong>
-        <span>Arrastra aquí o haz clic para elegir un archivo PDF, DOCX o PPTX</span>
-        <small id="uploadLimit">Máximo ${maxUploadMB} MB por archivo · PDF con texto seleccionable</small>
-        <input id="documentFile" type="file" accept=".pdf,.docx,.pptx">
-      </label>
+        <fieldset class="task-group">
+          <legend>¿Qué quieres obtener?</legend>
+          ${TASKS.map(([value, label, hint], i) => `
+            <label class="task-option">
+              <input type="radio" name="documentTask" value="${value}" data-label="${label}"${i === 0 ? " checked" : ""}>
+              <span><strong>${label}</strong><small>${hint}</small></span>
+            </label>`).join("")}
+        </fieldset>
 
-      <div class="selected-file" id="selectedFile">Ningún documento seleccionado</div>
-
-      <label class="document-label" for="documentTask">¿Qué deseas hacer con tu documento?</label>
-      <select id="documentTask" class="document-select">
-        <option value="summary">Generar resumen académico</option>
-        <option value="quiz">Crear cuestionario de 10 preguntas</option>
-        <option value="guide">Crear guía de estudio</option>
-        <option value="question">Hacer una pregunta sobre el documento</option>
-      </select>
-
-      <div id="documentQuestionWrap" class="question-wrap hidden">
-        <label class="document-label" for="documentQuestion">Escribe tu pregunta</label>
-        <textarea id="documentQuestion" rows="3" maxlength="500"
-          placeholder="¿Cuáles son los conceptos principales del documento?"></textarea>
-      </div>
-
-      <button class="primary-btn document-submit" id="analyzeDocument" type="submit">
-        Analizar documento <span>→</span>
-      </button>
-    </form>
-
-    <div id="documentStatus" class="document-status" role="status" aria-live="polite"></div>
-
-    <section id="documentResult" class="document-result hidden" aria-labelledby="resultTitle">
-      <div class="result-heading">
-        <div>
-          <div class="eyebrow">RESULTADO DEL ANÁLISIS</div>
-          <h3 id="resultTitle">Análisis académico</h3>
+        <div id="documentQuestionWrap" class="question-wrap hidden">
+          <label class="document-label" for="documentQuestion">Escribe tu pregunta</label>
+          <textarea id="documentQuestion" rows="3" maxlength="500"
+            placeholder="¿Cuáles son los conceptos principales del documento?"></textarea>
         </div>
-        <div class="result-actions">
-          <button type="button" id="copyDocumentResult" class="secondary-btn">Copiar</button>
-          <button type="button" id="downloadDocumentResult" class="secondary-btn">Descargar .md</button>
-        </div>
-      </div>
-      <div id="documentAnswer" class="document-answer md"></div>
-      <small id="documentMeta" class="document-meta"></small>
-    </section>
 
-    <div class="library-note">
-      <strong>Privacidad:</strong> los archivos se procesan en la memoria del servidor solo durante el análisis.
-      No se guardan ni se incorporan al historial de chat. Las respuestas se basan únicamente en el contenido del documento.
+        <button class="primary-btn document-submit" id="analyzeDocument" type="submit">
+          Analizar documento <svg><use href="#i-arrow"/></svg>
+        </button>
+        <div id="documentStatus" class="document-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <section class="result-page" aria-labelledby="resultTitle">
+        <div id="resultEmpty" class="result-empty">
+          <h3>Aquí aparecerá tu material</h3>
+          <p>Elige un archivo y lo que quieres obtener. El resultado se puede copiar o descargar en Markdown.</p>
+          <div class="ghost-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="documentResult" class="document-result hidden">
+          <div class="result-heading">
+            <h3 id="resultTitle">Análisis académico</h3>
+            <div class="result-actions">
+              <button type="button" id="copyDocumentResult" class="secondary-btn">Copiar</button>
+              <button type="button" id="downloadDocumentResult" class="secondary-btn">Descargar .md</button>
+            </div>
+          </div>
+          <small id="documentMeta" class="document-meta"></small>
+          <div id="documentAnswer" class="document-answer md"></div>
+        </div>
+      </section>
     </div>
+    <p class="library-note"><strong>Privacidad:</strong> los archivos se procesan en la memoria del servidor solo durante el análisis; no se guardan ni pasan al historial del chat.</p>
   `;
-  resources.appendChild(library);
+  view.appendChild(library);
 
   const $id = id => document.getElementById(id);
   const fileInput = $id("documentFile");
   const zone = $id("uploadZone");
-  const taskSelect = $id("documentTask");
   const questionWrap = $id("documentQuestionWrap");
   const questionInput = $id("documentQuestion");
   const form = $id("documentForm");
+  const taskInputs = [...form.querySelectorAll('input[name="documentTask"]')];
+  const currentTask = () => taskInputs.find(i => i.checked) || taskInputs[0];
   const submit = $id("analyzeDocument");
   const status = $id("documentStatus");
   const result = $id("documentResult");
@@ -106,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
     selectedFile = file || null;
     const error = file ? validateFile(file) : null;
     $id("selectedFile").textContent = file
-      ? `📄 ${file.name} · ${file.size < 1024 * 1024 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1024 / 1024).toFixed(2)} MB`}`
+      ? `${file.name} · ${file.size < 1024 * 1024 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1024 / 1024).toFixed(2)} MB`}`
       : "Ningún documento seleccionado";
     zone.classList.toggle("has-file", Boolean(file) && !error);
     if (error) setStatus(error, "error"); else setStatus("");
@@ -132,23 +135,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }));
   zone.addEventListener("drop", event => selectFile(event.dataTransfer.files[0]));
 
-  taskSelect.addEventListener("change", () => {
-    questionWrap.classList.toggle("hidden", taskSelect.value !== "question");
-    if (taskSelect.value === "question") questionInput.focus();
-  });
+  taskInputs.forEach(input => input.addEventListener("change", () => {
+    const isQuestion = currentTask().value === "question";
+    questionWrap.classList.toggle("hidden", !isQuestion);
+    if (isQuestion) questionInput.focus();
+  }));
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const error = validateFile(selectedFile);
     if (error) return setStatus(error, "error");
-    if (taskSelect.value === "question" && !questionInput.value.trim()) {
+    if (currentTask().value === "question" && !questionInput.value.trim()) {
       questionInput.focus();
       return setStatus("Escribe tu pregunta sobre el documento.", "error");
     }
 
     const formData = new FormData();
     formData.append("document", selectedFile);
-    formData.append("task", taskSelect.value);
+    formData.append("task", currentTask().value);
     formData.append("question", questionInput.value.trim());
 
     const controller = new AbortController();
@@ -161,7 +165,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     submit.disabled = true;
     submit.innerHTML = '<span class="spinner" aria-hidden="true"></span> Analizando…';
-    result.classList.add("hidden");
 
     try {
       const response = await fetch("/api/documents/analyze", { method: "POST", body: formData, signal: controller.signal });
@@ -170,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       lastMarkdown = data.answer;
       answer.innerHTML = window.renderMarkdown(data.answer);
-      $id("resultTitle").textContent = data.title || taskSelect.options[taskSelect.selectedIndex].text;
+      $id("resultTitle").textContent = data.title || currentTask().dataset.label;
       const seconds = ((performance.now() - started) / 1000).toFixed(1);
       $id("documentMeta").textContent = [
         data.filename,
@@ -181,8 +184,9 @@ document.addEventListener("DOMContentLoaded", () => {
       ].filter(Boolean).join(" · ");
 
       result.classList.remove("hidden");
+      $id("resultEmpty").classList.add("hidden");
       setStatus("Documento analizado correctamente.", "success");
-      result.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.matchMedia("(max-width: 1000px)").matches) result.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
       const message = err.name === "AbortError"
         ? "El análisis tardó demasiado. Intenta con un documento más corto o vuelve a intentarlo."
@@ -192,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
       clearTimeout(timer);
       clearInterval(ticker);
       submit.disabled = false;
-      submit.innerHTML = "Analizar documento <span>→</span>";
+      submit.innerHTML = 'Analizar documento <svg><use href="#i-arrow"/></svg>';
     }
   });
 
@@ -210,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const link = document.createElement("a");
     const base = (selectedFile?.name || "documento").replace(/\.[^.]+$/, "");
     link.href = URL.createObjectURL(blob);
-    link.download = `${base}-${taskSelect.value}.md`;
+    link.download = `${base}-${currentTask().value}.md`;
     link.click();
     URL.revokeObjectURL(link.href);
   });

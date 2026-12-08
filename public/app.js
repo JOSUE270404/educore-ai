@@ -11,6 +11,7 @@ let conversationId = null; // identifica la conversación actual en el historial
 
 const VIEWS = {
   chat: "Asistente IA",
+  library: "Biblioteca inteligente",
   subjects: "Materias",
   resources: "Recursos educativos",
   history: "Historial",
@@ -132,7 +133,7 @@ function showView(view) {
     if (active) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   if (view === "history") renderHistory();
-  $("#sidebar").classList.remove("open");
+  setMenu(false);
   window.scrollTo({ top: 0 });
 }
 
@@ -158,7 +159,8 @@ function renderHistory() {
     date.textContent = `${item.date} · ${item.messages?.length || 0} mensajes`;
     info.append(title, date);
     const arrow = document.createElement("span");
-    arrow.textContent = "↗";
+    arrow.className = "history-arrow";
+    arrow.textContent = "→";
     button.append(info, arrow);
     button.addEventListener("click", () => {
       conversation = item.messages || [];
@@ -205,7 +207,14 @@ $("#clearHistory").addEventListener("click", () => {
     renderHistory();
   }
 });
-$("#menuToggle").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+function setMenu(open) {
+  $("#sidebar").classList.toggle("open", open);
+  $("#scrim").hidden = !open;
+  $("#menuToggle").setAttribute("aria-expanded", String(open));
+}
+$("#menuToggle").addEventListener("click", () => setMenu(!$("#sidebar").classList.contains("open")));
+$("#scrim").addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
 document.querySelectorAll("[data-prompt]").forEach(b => b.addEventListener("click", () => { showView("chat"); sendMessage(b.dataset.prompt); }));
 document.querySelectorAll("[data-subject]").forEach(b => b.addEventListener("click", () => {

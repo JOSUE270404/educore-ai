@@ -11,7 +11,7 @@ Proyecto de la asignatura *Desarrollo de Aplicaciones Web Inteligentes* — Josu
 | Módulo | Qué hace | Estado |
 |---|---|---|
 | Asistente IA | Chat con Gemini; envía los últimos 12 mensajes como contexto; respuestas con formato | Probado |
-| Biblioteca inteligente | PDF, DOCX y PPTX → resumen, cuestionario (exactamente 10 preguntas), guía de estudio o pregunta sobre el documento | Probado (3 formatos × 4 tareas) |
+| Biblioteca inteligente | Sección propia en el menú. PDF, DOCX y PPTX → resumen, cuestionario (exactamente 10 preguntas), guía de estudio o pregunta sobre el documento | Probado (3 formatos × 4 tareas) |
 | Materias | Accesos rápidos que inician una consulta por área | Funcional |
 | Recursos educativos | Rutas de aprendizaje y recomendaciones generadas por la IA | Funcional |
 | Historial | Conversaciones guardadas en el navegador (localStorage) | Funcional |

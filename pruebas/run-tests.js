@@ -13,18 +13,33 @@ function file(name) {
   return path.join(FILES, name);
 }
 
-async function postDocument({ filePath, filename, task, question }) {
-  const form = new FormData();
-  if (filePath) form.append("document", new Blob([fs.readFileSync(filePath)]), filename || path.basename(filePath));
-  if (task) form.append("task", task);
-  if (question) form.append("question", question);
-  const t = Date.now();
-  const res = await fetch(`${BASE}/api/documents/analyze`, { method: "POST", body: form });
-  const data = await res.json().catch(() => ({}));
-  return { status: res.status, data, ms: Date.now() - t };
+// El servidor limita a RATE_LIMIT_PER_MIN solicitudes por minuto (protección probada aparte).
+// Si una prueba funcional choca con ese límite, se espera a que se libere la ventana y se repite una vez,
+// para medir la función y no el limitador.
+async function withRateWait(send) {
+  let result = await send();
+  if (result.status === 429) {
+    console.log("  [límite de solicitudes alcanzado: se espera 61 s y se repite]");
+    await new Promise(r => setTimeout(r, 61000));
+    result = await send();
+  }
+  return result;
 }
 
-async function postChat(body, raw = false) {
+function postDocument({ filePath, filename, task, question }) {
+  return withRateWait(async () => {
+    const form = new FormData();
+    if (filePath) form.append("document", new Blob([fs.readFileSync(filePath)]), filename || path.basename(filePath));
+    if (task) form.append("task", task);
+    if (question) form.append("question", question);
+    const t = Date.now();
+    const res = await fetch(`${BASE}/api/documents/analyze`, { method: "POST", body: form });
+    const data = await res.json().catch(() => ({}));
+    return { status: res.status, data, ms: Date.now() - t };
+  });
+}
+
+async function sendChat(body, raw = false) {
   const t = Date.now();
   const res = await fetch(`${BASE}/api/chat`, {
     method: "POST",
@@ -33,6 +48,10 @@ async function postChat(body, raw = false) {
   });
   const data = await res.json().catch(() => ({}));
   return { status: res.status, data, ms: Date.now() - t };
+}
+
+function postChat(body, raw = false) {
+  return withRateWait(() => sendChat(body, raw));
 }
 
 async function test(id, area, input, expected, fn) {
@@ -220,7 +239,7 @@ async function main() {
   await test(id(), "Seguridad", "25 solicitudes seguidas a /api/chat", "Respuestas 429 al superar el límite", async () => {
     const t = Date.now();
     const statuses = [];
-    for (let i = 0; i < 25; i++) statuses.push((await postChat({ messages: [] })).status);
+    for (let i = 0; i < 25; i++) statuses.push((await sendChat({ messages: [] })).status);
     const blocked = statuses.filter(s => s === 429).length;
     return { pass: blocked > 0, actual: `${blocked} de 25 bloqueadas con 429`, ms: Date.now() - t };
   });

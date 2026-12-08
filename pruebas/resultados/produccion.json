@@ -1,6 +1,6 @@
 {
   "base": "https://educore-ai-eight.vercel.app",
-  "date": "2026-12-08T07:17:07.569Z",
+  "date": "2026-12-08T07:55:11.552Z",
   "passed": 36,
   "total": 36,
   "results": [
@@ -11,7 +11,7 @@
       "expected": "200 y status ok",
       "actual": "200 status=ok modelo=gemini-3.5-flash-lite límite=4 MB",
       "pass": true,
-      "ms": 505,
+      "ms": 568,
       "note": ""
     },
     {
@@ -19,9 +19,9 @@
       "area": "Interfaz",
       "input": "GET / (página principal)",
       "expected": "200 HTML de EDUCORE AI",
-      "actual": "200, 10416 caracteres",
+      "actual": "200, 14247 caracteres",
       "pass": true,
-      "ms": 300,
+      "ms": 400,
       "note": ""
     },
     {
@@ -29,9 +29,9 @@
       "area": "Optimización",
       "input": "GET /styles.css con gzip",
       "expected": "Respuesta comprimida (Content-Encoding: gzip)",
-      "actual": "encoding=gzip, cache-control=public, max-age=0, must-revalidate, 16876 bytes sin comprimir",
+      "actual": "encoding=gzip, cache-control=public, max-age=0, must-revalidate, 22838 bytes sin comprimir",
       "pass": true,
-      "ms": 202,
+      "ms": 224,
       "note": ""
     },
     {
@@ -51,7 +51,7 @@
       "expected": "400 con mensaje claro",
       "actual": "400: Escribe una pregunta.",
       "pass": true,
-      "ms": 196,
+      "ms": 179,
       "note": ""
     },
     {
@@ -61,7 +61,7 @@
       "expected": "400 con mensaje claro",
       "actual": "400: La solicitud no tiene un formato JSON válido.",
       "pass": true,
-      "ms": 201,
+      "ms": 203,
       "note": ""
     },
     {
@@ -71,7 +71,7 @@
       "expected": "200 con respuesta generada por Gemini",
       "actual": "200: ¡Hola! Con gusto te explico este concepto de forma muy breve: Una **API REST** es un conjunto de reglas que permite que diferentes sistemas ",
       "pass": true,
-      "ms": 1027,
+      "ms": 1127,
       "note": "Intentos Gemini: 1"
     },
     {
@@ -79,9 +79,9 @@
       "area": "Chat",
       "input": "Contexto: 'Estudio redes' → '¿Qué materia te dije que estudio?'",
       "expected": "Recuerda 'redes' por el historial",
-      "actual": "200: Estás estudiando la materia de Redes.",
+      "actual": "200: Me dijiste que estás estudiando la materia de Redes.",
       "pass": true,
-      "ms": 1836,
+      "ms": 509,
       "note": ""
     },
     {
@@ -91,7 +91,7 @@
       "expected": "400 'Selecciona un documento'",
       "actual": "400: Selecciona un documento antes de continuar.",
       "pass": true,
-      "ms": 184,
+      "ms": 203,
       "note": ""
     },
     {
@@ -101,7 +101,7 @@
       "expected": "415 formato no permitido",
       "actual": "415: Formato no permitido. Utiliza PDF, DOCX o PPTX.",
       "pass": true,
-      "ms": 333,
+      "ms": 207,
       "note": ""
     },
     {
@@ -111,7 +111,7 @@
       "expected": "422 archivo vacío",
       "actual": "422: El archivo está vacío.",
       "pass": true,
-      "ms": 369,
+      "ms": 202,
       "note": ""
     },
     {
@@ -121,7 +121,7 @@
       "expected": "422 PDF no válido",
       "actual": "422: El archivo no es un PDF válido o está dañado.",
       "pass": true,
-      "ms": 198,
+      "ms": 203,
       "note": ""
     },
     {
@@ -131,7 +131,7 @@
       "expected": "413 supera el límite",
       "actual": "413: undefined",
       "pass": true,
-      "ms": 6025,
+      "ms": 6133,
       "note": ""
     },
     {
@@ -141,7 +141,7 @@
       "expected": "422 no hay suficiente texto",
       "actual": "422: No se encontró suficiente texto en el documento. Si es un PDF escaneado (imagen), necesita OCR.",
       "pass": true,
-      "ms": 609,
+      "ms": 426,
       "note": ""
     },
     {
@@ -151,7 +151,7 @@
       "expected": "400 operación no válida",
       "actual": "400: La operación solicitada no es válida.",
       "pass": true,
-      "ms": 201,
+      "ms": 188,
       "note": ""
     },
     {
@@ -161,7 +161,7 @@
       "expected": "400 escribe la pregunta",
       "actual": "400: Escribe la pregunta que deseas realizar.",
       "pass": true,
-      "ms": 207,
+      "ms": 203,
       "note": ""
     },
     {
@@ -169,10 +169,10 @@
       "area": "Biblioteca PDF",
       "input": "fotosintesis.pdf → Resumen",
       "expected": "200 con resumen basado en el documento",
-      "actual": "200: 910 caracteres, 1 página(s) | Hola. Soy EDUCORE AI, tu tutor académico universitario. A continuación, presento el resumen académico estructurado basándome exclusivamente ",
+      "actual": "200: 910 caracteres, 1 página(s) | ¡Hola! Soy EDUCORE AI, tu tutor académico. A continuación, presento el resumen académico estructurado basándome exclusivamente en el documen",
       "pass": true,
-      "ms": 2024,
-      "note": "Extracción 14 ms, Gemini 1814 ms"
+      "ms": 310,
+      "note": "Extracción 9 ms, Gemini 1880 ms"
     },
     {
       "id": "P18",
@@ -181,17 +181,17 @@
       "expected": "200 con exactamente 10 preguntas",
       "actual": "200: 10 preguntas detectadas",
       "pass": true,
-      "ms": 4542,
-      "note": "Intentos Gemini: 1"
+      "ms": 202,
+      "note": "Intentos Gemini: 2"
     },
     {
       "id": "P19",
       "area": "Biblioteca PDF",
       "input": "fotosintesis.pdf → Guía de estudio",
       "expected": "200 con guía organizada",
-      "actual": "200: ¡Hola! Soy **EDUCORE AI**, tu tutor académico universitario. A continuación, presento la guía de estudio basada exclusivamente en el documen",
+      "actual": "200: ¡Hola! Soy **EDUCORE AI**, tu tutor académico universitario. A partir del documento proporcionado, he preparado la siguiente guía de estudio",
       "pass": true,
-      "ms": 2238,
+      "ms": 202,
       "note": ""
     },
     {
@@ -199,9 +199,9 @@
       "area": "Biblioteca PDF",
       "input": "fotosintesis.pdf → Pregunta: \"¿En qué parte del cloroplasto ocurre el ciclo de Calvin?\"",
       "expected": "Respuesta correcta tomada del documento",
-      "actual": "200: Hola, soy EDUCORE AI. Con base en el documento proporcionado, aquí tienes la respuesta a tu pregunta: El ciclo de Calvin (también conocido c",
+      "actual": "200: Basándome en el documento proporcionado, el ciclo de Calvin (también conocido como fase oscura) ocurre en el estroma del cloroplasto. Esto s",
       "pass": true,
-      "ms": 7574,
+      "ms": 202,
       "note": ""
     },
     {
@@ -211,7 +211,7 @@
       "expected": "Indica que el documento no contiene la información",
       "actual": "200: El documento no contiene información suficiente para responder esta pregunta.",
       "pass": true,
-      "ms": 849,
+      "ms": 204,
       "note": ""
     },
     {
@@ -219,10 +219,10 @@
       "area": "Biblioteca DOCX",
       "input": "modelo-osi.docx → Resumen",
       "expected": "200 con resumen basado en el documento",
-      "actual": "200: 1041 caracteres, documento Word | ¡Hola! Soy EDUCORE AI, tu tutor académico universitario. A continuación, presento el resumen académico estructurado basándome exclusivamente",
+      "actual": "200: 1041 caracteres, documento Word | Hola, soy **EDUCORE AI**. A continuación, presento el resumen académico basado estrictamente en el documento proporcionado. ### 1. Ideas pri",
       "pass": true,
-      "ms": 10202,
-      "note": "Extracción 27 ms, Gemini 9959 ms"
+      "ms": 207,
+      "note": "Extracción 20 ms, Gemini 1736 ms"
     },
     {
       "id": "P23",
@@ -231,7 +231,7 @@
       "expected": "200 con exactamente 10 preguntas",
       "actual": "200: 10 preguntas detectadas",
       "pass": true,
-      "ms": 3788,
+      "ms": 203,
       "note": "Intentos Gemini: 1"
     },
     {
@@ -241,7 +241,7 @@
       "expected": "200 con guía organizada",
       "actual": "200: ¡Hola! Soy EDUCORE AI, tu tutor académico universitario. A continuación, presento la guía de estudio basada exclusivamente en el documento p",
       "pass": true,
-      "ms": 11559,
+      "ms": 211,
       "note": ""
     },
     {
@@ -249,9 +249,9 @@
       "area": "Biblioteca DOCX",
       "input": "modelo-osi.docx → Pregunta: \"¿Qué diferencia hay entre TCP y UDP?\"",
       "expected": "Respuesta correcta tomada del documento",
-      "actual": "200: Basándonos en el documento, la diferencia entre TCP y UDP (pertenecientes a la Capa 4, Transporte) es la siguiente: * **TCP** es confiable y",
+      "actual": "200: Hola, soy EDUCORE AI. A partir del documento proporcionado, aquí tienes la respuesta a tu pregunta: La diferencia entre TCP y UDP radica en ",
       "pass": true,
-      "ms": 9111,
+      "ms": 185,
       "note": ""
     },
     {
@@ -261,7 +261,7 @@
       "expected": "Indica que el documento no contiene la información",
       "actual": "200: El documento no contiene información suficiente para responder esta pregunta.",
       "pass": true,
-      "ms": 7352,
+      "ms": 168,
       "note": ""
     },
     {
@@ -269,10 +269,10 @@
       "area": "Biblioteca PPTX",
       "input": "normalizacion.pptx → Resumen",
       "expected": "200 con resumen basado en el documento",
-      "actual": "200: 668 caracteres, 5 diapositiva(s) | ¡Hola! A continuación, presento el resumen académico estructurado a partir exclusivamente del **DOCUMENTO** proporcionado. --- ### **Resumen",
+      "actual": "200: 668 caracteres, 5 diapositiva(s) | Hola. Como tu tutor académico, he preparado el siguiente resumen académico basado exclusivamente en el documento proporcionado. ### Resumen ",
       "pass": true,
-      "ms": 1952,
-      "note": "Extracción 5 ms, Gemini 1381 ms"
+      "ms": 590,
+      "note": "Extracción 6 ms, Gemini 1545 ms"
     },
     {
       "id": "P28",
@@ -281,7 +281,7 @@
       "expected": "200 con exactamente 10 preguntas",
       "actual": "200: 10 preguntas detectadas",
       "pass": true,
-      "ms": 5627,
+      "ms": 215,
       "note": "Intentos Gemini: 1"
     },
     {
@@ -289,9 +289,9 @@
       "area": "Biblioteca PPTX",
       "input": "normalizacion.pptx → Guía de estudio",
       "expected": "200 con guía organizada",
-      "actual": "200: ¡Hola! Soy **EDUCORE AI**, tu tutor académico universitario. A continuación, te presento la guía de estudio basada exclusivamente en el docu",
+      "actual": "200: # Guía de Estudio: Normalización de Bases de Datos --- ## Tema 1: Introducción a la Normalización * **Definición:** Proceso para organizar t",
       "pass": true,
-      "ms": 2251,
+      "ms": 250,
       "note": ""
     },
     {
@@ -299,9 +299,9 @@
       "area": "Biblioteca PPTX",
       "input": "normalizacion.pptx → Pregunta: \"¿Qué elimina la segunda forma normal?\"",
       "expected": "Respuesta correcta tomada del documento",
-      "actual": "200: Según el documento, la segunda forma normal elimina las dependencias parciales (\"Elimina dependencias parciales\").",
+      "actual": "200: Basándome en el documento proporcionado, la segunda forma normal (2FN) elimina las dependencias parciales (\"Elimina dependencias parciales\")",
       "pass": true,
-      "ms": 3484,
+      "ms": 202,
       "note": ""
     },
     {
@@ -311,7 +311,7 @@
       "expected": "Indica que el documento no contiene la información",
       "actual": "200: El documento no contiene información suficiente para responder esta pregunta.",
       "pass": true,
-      "ms": 918,
+      "ms": 409,
       "note": ""
     },
     {
@@ -321,7 +321,7 @@
       "expected": "Respuesta desde caché, sin llamar a Gemini",
       "actual": "200: cached=true",
       "pass": true,
-      "ms": 204,
+      "ms": 310,
       "note": ""
     },
     {
@@ -329,9 +329,9 @@
       "area": "Biblioteca PDF real",
       "input": "real.pdf → Resumen",
       "expected": "200 con resumen del documento real",
-      "actual": "200: 10919 caracteres, 7 página(s) | Como tutor académico universitario, presento a continuación el resumen estructurado del reporte técnico de avance proporcionado, organizado ",
+      "actual": "200: 10919 caracteres, 7 página(s) | A continuación se presenta el resumen académico basado exclusivamente en el documento proporcionado: ### Ideas Principales * **Propósito del",
       "pass": true,
-      "ms": 3154,
+      "ms": 3477,
       "note": ""
     },
     {
@@ -341,7 +341,7 @@
       "expected": "Se recupera al 3er intento",
       "actual": "intentos=3, llamadas=3",
       "pass": true,
-      "ms": 4534,
+      "ms": 4517,
       "note": ""
     },
     {
@@ -351,7 +351,7 @@
       "expected": "Máximo 3 intentos y mensaje claro (503)",
       "actual": "llamadas=3, HTTP 503: Gemini está temporalmente saturado después de varios intentos. Espera un momento y vuelve a intentarlo.",
       "pass": true,
-      "ms": 4505,
+      "ms": 4516,
       "note": ""
     },
     {
@@ -359,9 +359,9 @@
       "area": "Seguridad",
       "input": "25 solicitudes seguidas a /api/chat",
       "expected": "Respuestas 429 al superar el límite",
-      "actual": "13 de 25 bloqueadas con 429",
+      "actual": "12 de 25 bloqueadas con 429",
       "pass": true,
-      "ms": 5692,
+      "ms": 5599,
       "note": ""
     }
   ]

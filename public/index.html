@@ -3,98 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10172b">
-  <meta name="description" content="EDUCORE AI, tu asistente académico inteligente.">
+  <meta name="theme-color" content="#0d4a3a">
+  <meta name="description" content="EDUCORE AI, tu asistente académico inteligente con Google Gemini.">
   <title>EDUCORE AI | Asistente Académico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237357e8'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EE%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d4a3a'/%3E%3Crect x='18' y='14' width='30' height='38' rx='4' fill='%23fff'/%3E%3Crect x='18' y='14' width='6' height='38' fill='%23e5484d'/%3E%3Crect x='28' y='24' width='14' height='6' rx='2' fill='%23ffe14d'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zM12 5v15"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></symbol>
+  </svg>
+
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
       <div class="brand">
-        <div class="brand-mark">E</div>
-        <div><strong>EDUCORE<span> AI</span></strong><small>ASISTENTE ACADÉMICO</small></div>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div><strong>EDUCORE AI</strong><small>Asistente académico</small></div>
       </div>
-      <button class="new-chat" id="newChat"><span>＋</span> Nueva conversación</button>
-      <div class="side-label">ESPACIO DE TRABAJO</div>
-      <button class="nav-item active" data-view="chat"><span>◈</span> Asistente IA</button>
-      <button class="nav-item" data-view="subjects"><span>▤</span> Materias</button>
-      <button class="nav-item" data-view="resources"><span>✧</span> Recursos educativos</button>
-      <button class="nav-item" data-view="history"><span>◷</span> Historial</button>
-      <button class="nav-item" data-view="about"><span>ⓘ</span> Acerca de</button>
+      <button class="new-chat" id="newChat" type="button"><svg><use href="#i-plus"/></svg> Nueva conversación</button>
+      <nav class="nav" aria-label="Secciones">
+        <button class="nav-item active" data-view="chat" aria-current="page"><svg><use href="#i-chat"/></svg> Asistente IA</button>
+        <button class="nav-item" data-view="library"><svg><use href="#i-book"/></svg> Biblioteca inteligente</button>
+        <button class="nav-item" data-view="subjects"><svg><use href="#i-grid"/></svg> Materias</button>
+        <button class="nav-item" data-view="resources"><svg><use href="#i-bulb"/></svg> Recursos educativos</button>
+        <button class="nav-item" data-view="history"><svg><use href="#i-clock"/></svg> Historial</button>
+        <button class="nav-item" data-view="about"><svg><use href="#i-info"/></svg> Acerca de</button>
+      </nav>
       <div class="sidebar-bottom">
-        <div class="help-card"><div class="help-icon">✦</div><strong>Aprende a tu ritmo</strong><p>Pregunta, explora y fortalece tus conocimientos.</p></div>
-        <div class="profile"><div class="avatar">EA</div><div><strong>Estudiante</strong><small>Sesión local</small></div><span class="online-dot"></span></div>
+        <div class="profile"><span class="avatar">EA</span><div><strong>Estudiante</strong><small>Sesión en este navegador</small></div></div>
       </div>
     </aside>
+    <div class="scrim" id="scrim" hidden></div>
 
     <main class="main">
       <header class="topbar">
-        <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú">☰</button>
-        <div><span class="crumb">Espacio de aprendizaje</span><span class="crumb-sep"> / </span><strong id="pageTitle">Asistente IA</strong></div>
-        <div class="top-actions"><span class="status" id="systemStatus" role="status"><i></i><span> Verificando sistema…</span></span><button class="icon-btn" id="clearChat" title="Nueva conversación" aria-label="Nueva conversación">↻</button></div>
+        <button class="icon-btn mobile-menu" id="menuToggle" type="button" aria-label="Abrir menú"><svg><use href="#i-menu"/></svg></button>
+        <h2 class="page-title" id="pageTitle">Asistente IA</h2>
+        <div class="top-actions">
+          <span class="status" id="systemStatus" role="status"><i></i><span> Verificando sistema…</span></span>
+          <button class="icon-btn" id="clearChat" type="button" title="Nueva conversación" aria-label="Nueva conversación"><svg><use href="#i-redo"/></svg></button>
+        </div>
       </header>
 
       <section class="content" id="chatView">
         <div class="welcome" id="welcome">
-          <div class="eyebrow"><span>✦</span> INTELIGENCIA ARTIFICIAL PARA TU APRENDIZAJE</div>
-          <h1>Hola, ¿qué vamos a<br><em>aprender hoy?</em></h1>
-          <p class="welcome-copy">Soy EDUCORE, tu asistente académico. Estoy aquí para ayudarte a comprender temas, resolver dudas y organizar tu aprendizaje.</p>
-          <div class="suggestion-grid">
-            <button class="suggestion" data-prompt="Explícame qué es una API REST con un ejemplo sencillo."><span class="suggestion-icon violet">⌘</span><strong>Comprender un tema</strong><small>Explicaciones claras y ejemplos</small><b>↗</b></button>
-            <button class="suggestion" data-prompt="Ayúdame a crear un plan de estudio para esta semana."><span class="suggestion-icon blue">▦</span><strong>Organizar mi estudio</strong><small>Planifica tareas y objetivos</small><b>↗</b></button>
-            <button class="suggestion" data-prompt="Hazme cinco preguntas para practicar programación web."><span class="suggestion-icon amber">✎</span><strong>Practicar conocimientos</strong><small>Ejercicios y autoevaluación</small><b>↗</b></button>
-            <button class="suggestion" data-prompt="Recomiéndame recursos para aprender JavaScript desde cero."><span class="suggestion-icon green">⌕</span><strong>Encontrar recursos</strong><small>Rutas y materiales educativos</small><b>↗</b></button>
+          <div class="cover">
+            <div class="cover-text">
+              <h1>¿Qué vamos a aprender hoy?</h1>
+              <p>Pregúntale a EDUCORE sobre cualquier tema de tu carrera. Te explica con ejemplos, te pone a practicar y recuerda lo que llevan platicado.</p>
+            </div>
+            <svg class="cover-art" viewBox="0 0 420 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+              <ellipse cx="215" cy="246" rx="190" ry="12" fill="#083528"/>
+              <g transform="rotate(-6 210 140)">
+                <rect x="70" y="40" width="270" height="196" rx="10" fill="#0a3d30"/>
+                <rect x="78" y="34" width="262" height="196" rx="8" fill="#fff"/>
+                <g stroke="#cfe0ee" stroke-width="1">
+                  <path d="M78 64h262M78 86h262M78 108h262M78 130h262M78 152h262M78 174h262M78 196h262M78 218h262"/>
+                </g>
+                <path d="M110 34v196" stroke="#e5484d" stroke-width="2"/>
+                <rect x="124" y="74" width="120" height="16" rx="3" fill="#ffe14d"/>
+                <path d="M126 82h112" stroke="#14211c" stroke-width="5" stroke-linecap="round"/>
+                <g stroke="#53625c" stroke-width="4" stroke-linecap="round">
+                  <path d="M126 104h170M126 126h140M126 148h182M126 170h96"/>
+                </g>
+                <circle cx="290" cy="186" r="22" fill="none" stroke="#0d6b4f" stroke-width="4"/>
+                <path d="M279 186l8 8 15-16" fill="none" stroke="#0d6b4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="rotate(28 360 120)">
+                <rect x="346" y="20" width="22" height="150" rx="3" fill="#ffe14d"/>
+                <rect x="346" y="20" width="8" height="150" fill="#ffd21f"/>
+                <rect x="346" y="150" width="22" height="16" fill="#c9cfcc"/>
+                <path d="M346 170h22l-11 26z" fill="#f2d2a9"/>
+                <path d="M353 186h8l-4 10z" fill="#14211c"/>
+              </g>
+            </svg>
           </div>
-          <button class="library-banner" type="button" data-goto="resources"><span class="library-banner-icon">⇪</span><span><strong>¿Tienes un PDF, Word o PowerPoint?</strong><small>Súbelo a la Biblioteca inteligente y obtén un resumen, un cuestionario de 10 preguntas o una guía de estudio.</small></span><b>→</b></button>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="Explícame qué es una API REST con un ejemplo sencillo."><strong>Comprender un tema</strong><small>“Explícame qué es una API REST con un ejemplo”</small></button>
+            <button class="suggestion" data-prompt="Ayúdame a crear un plan de estudio para esta semana."><strong>Organizar mi estudio</strong><small>“Hazme un plan de estudio para esta semana”</small></button>
+            <button class="suggestion" data-prompt="Hazme cinco preguntas para practicar programación web."><strong>Practicar</strong><small>“Cinco preguntas de programación web”</small></button>
+            <button class="suggestion" data-prompt="Recomiéndame recursos para aprender JavaScript desde cero."><strong>Encontrar recursos</strong><small>“Materiales para aprender JavaScript”</small></button>
+          </div>
+          <button class="library-banner" type="button" data-goto="library">
+            <svg class="banner-icon"><use href="#i-book"/></svg>
+            <span><strong>¿Tienes un PDF, Word o PowerPoint?</strong><small>En la Biblioteca inteligente obtienes un resumen, un cuestionario de 10 preguntas, una guía de estudio o respuestas sobre tu documento.</small></span>
+            <svg class="banner-arrow"><use href="#i-arrow"/></svg>
+          </button>
         </div>
         <div class="messages" id="messages" aria-live="polite"></div>
       </section>
 
+      <section class="content secondary-view hidden" id="libraryView" aria-label="Biblioteca inteligente"></section>
+
       <section class="content secondary-view hidden" id="subjectsView">
-        <div class="section-heading"><div class="eyebrow">TU ESPACIO ACADÉMICO</div><h2>Explora tus materias</h2><p>Selecciona un área para iniciar una consulta con EDUCORE.</p></div>
+        <div class="section-heading"><h1>Explora tus materias</h1><p>Elige un área y EDUCORE empieza con una introducción y te pregunta qué tema necesitas.</p></div>
         <div class="tile-grid">
-          <button class="subject-tile" data-subject="Matemáticas"><span>∑</span><strong>Matemáticas</strong><small>Razonamiento y resolución de problemas</small></button>
-          <button class="subject-tile" data-subject="Programación"><span>{ }</span><strong>Programación</strong><small>Lógica, algoritmos y desarrollo</small></button>
-          <button class="subject-tile" data-subject="Bases de datos"><span>▤</span><strong>Bases de datos</strong><small>SQL, modelos y administración</small></button>
-          <button class="subject-tile" data-subject="Redes"><span>⌘</span><strong>Redes</strong><small>Conectividad y protocolos</small></button>
-          <button class="subject-tile" data-subject="Inglés"><span>文</span><strong>Inglés</strong><small>Gramática, vocabulario y práctica</small></button>
-          <button class="subject-tile" data-subject="Ciencias"><span>⚗</span><strong>Ciencias</strong><small>Conceptos y pensamiento científico</small></button>
+          <button class="subject-tile" data-subject="Matemáticas"><span class="tile-glyph">∑</span><strong>Matemáticas</strong><small>Razonamiento y resolución de problemas</small></button>
+          <button class="subject-tile" data-subject="Programación"><span class="tile-glyph">{ }</span><strong>Programación</strong><small>Lógica, algoritmos y desarrollo</small></button>
+          <button class="subject-tile" data-subject="Bases de datos"><span class="tile-glyph">SQL</span><strong>Bases de datos</strong><small>Modelos, consultas y administración</small></button>
+          <button class="subject-tile" data-subject="Redes"><span class="tile-glyph">IP</span><strong>Redes</strong><small>Conectividad y protocolos</small></button>
+          <button class="subject-tile" data-subject="Inglés"><span class="tile-glyph">Aa</span><strong>Inglés</strong><small>Gramática, vocabulario y práctica</small></button>
+          <button class="subject-tile" data-subject="Ciencias"><span class="tile-glyph">H₂O</span><strong>Ciencias</strong><small>Conceptos y pensamiento científico</small></button>
         </div>
-        <p class="notice">Estas áreas son ejemplos iniciales. Se pueden adaptar al plan de estudios de tu institución.</p>
+        <p class="notice">Estas áreas son ejemplos iniciales y se pueden adaptar al plan de estudios de tu institución.</p>
       </section>
 
       <section class="content secondary-view hidden" id="resourcesView">
-        <div class="section-heading"><div class="eyebrow">APRENDIZAJE CONTINUO</div><h2>Recursos educativos</h2><p>Solicita a la IA una ruta de aprendizaje según tu nivel y tus objetivos.</p></div>
-        <div class="resource-panel"><div class="resource-symbol">✧</div><div><strong>Diseña tu ruta de aprendizaje</strong><p>Indica qué quieres aprender y cuánto tiempo tienes disponible.</p><button class="primary-btn" data-prompt="Crea una ruta de aprendizaje de JavaScript de cuatro semanas para principiantes, con objetivos y ejercicios.">Crear ruta con IA <span>→</span></button></div></div>
-        <div class="resource-panel"><div class="resource-symbol blue-bg">▣</div><div><strong>Recomendación de materiales</strong><p>Obtén ideas de libros, documentación, videos y ejercicios.</p><button class="secondary-btn" data-prompt="Recomiéndame recursos gratuitos y confiables para aprender desarrollo web, organizados por nivel.">Recomendar recursos <span>→</span></button></div></div>
+        <div class="section-heading"><h1>Recursos educativos</h1><p>Pide a la IA una ruta de aprendizaje según tu nivel, o trabaja con tus propios apuntes.</p></div>
+        <div class="resource-grid">
+          <article class="resource-panel"><strong>Diseña tu ruta de aprendizaje</strong><p>Objetivos y ejercicios semana por semana, según el tiempo que tengas.</p><button class="primary-btn" data-prompt="Crea una ruta de aprendizaje de JavaScript de cuatro semanas para principiantes, con objetivos y ejercicios.">Crear ruta con IA <svg><use href="#i-arrow"/></svg></button></article>
+          <article class="resource-panel"><strong>Recomendación de materiales</strong><p>Libros, documentación, videos y ejercicios ordenados por nivel.</p><button class="secondary-btn" data-prompt="Recomiéndame recursos gratuitos y confiables para aprender desarrollo web, organizados por nivel.">Recomendar recursos <svg><use href="#i-arrow"/></svg></button></article>
+          <article class="resource-panel"><strong>Estudia tus documentos</strong><p>Sube un PDF, DOCX o PPTX y conviértelo en resumen, cuestionario o guía.</p><button class="secondary-btn" type="button" data-goto="library">Abrir Biblioteca <svg><use href="#i-arrow"/></svg></button></article>
+        </div>
       </section>
 
       <section class="content secondary-view hidden" id="historyView">
-        <div class="section-heading"><div class="eyebrow">CONSULTAS ANTERIORES</div><h2>Tu historial</h2><p>Las conversaciones se guardan solo en este navegador (localStorage); no se envían a ninguna base de datos.</p><button class="secondary-btn hidden" id="clearHistory" type="button">Borrar historial</button></div>
+        <div class="section-heading with-action"><div><h1>Tu historial</h1><p>Las conversaciones se guardan solo en este navegador (localStorage); no se envían a ninguna base de datos.</p></div><button class="secondary-btn hidden" id="clearHistory" type="button">Borrar historial</button></div>
         <div class="history-list" id="historyList"></div>
       </section>
 
       <section class="content secondary-view hidden" id="aboutView">
-        <div class="section-heading"><div class="eyebrow">INFORMACIÓN DEL PROYECTO</div><h2>Acerca de EDUCORE AI</h2><p>Asistente académico inteligente desarrollado como proyecto de la asignatura Desarrollo de Aplicaciones Web Inteligentes.</p></div>
+        <div class="section-heading"><h1>Acerca de EDUCORE AI</h1><p>Asistente académico inteligente desarrollado como proyecto de la asignatura Desarrollo de Aplicaciones Web Inteligentes.</p></div>
         <div class="about-grid">
           <article class="about-card"><h3>¿Qué hace?</h3><ul><li><strong>Asistente IA:</strong> responde dudas académicas con explicaciones y ejemplos, recordando el contexto reciente de la conversación.</li><li><strong>Biblioteca inteligente:</strong> lee archivos PDF, DOCX y PPTX y genera un resumen, un cuestionario de 10 preguntas, una guía de estudio o responde preguntas usando solo el documento.</li><li><strong>Materias y recursos:</strong> accesos rápidos para iniciar consultas por área.</li><li><strong>Historial:</strong> guarda tus conversaciones en este navegador.</li></ul></article>
           <article class="about-card"><h3>Tecnologías</h3><ul><li>Frontend: HTML, CSS y JavaScript.</li><li>Backend: Node.js + Express.</li><li>IA: Google Gemini (<span id="aboutModel">modelo configurado en el servidor</span>) mediante el SDK <code>@google/genai</code>.</li><li>Documentos: pdf-parse, mammoth y adm-zip.</li><li>Despliegue: Vercel (funciones serverless + CDN).</li></ul></article>
           <article class="about-card"><h3>Privacidad y límites</h3><ul><li>La API Key solo existe en el servidor; el navegador nunca la recibe.</li><li>Los documentos se procesan en memoria y no se guardan.</li><li>Las respuestas de la IA son orientativas: verifica la información importante con fuentes oficiales.</li><li>No está conectado a sistemas escolares (horarios, calificaciones).</li></ul></article>
-          <article class="about-card"><h3>Créditos</h3><p><strong>Desarrollo:</strong> Josué Nahum Alcántara Granados</p><p>Ingeniería en Tecnologías de la Información y Comunicaciones<br>Instituto Tecnológico de Gustavo A. Madero (ITGAM) · 2026</p></article>
+          <article class="about-card"><h3>Créditos</h3><p><strong>Desarrollo:</strong> Josué Nahum Alcántara Granados</p><p>Ingeniería en Tecnologías de la Información y Comunicaciones<br>Instituto Tecnológico de Gustavo A. Madero (ITGAM), 2026</p></article>
         </div>
       </section>
 
       <div class="composer-wrap" id="composerWrap">
         <form class="composer" id="chatForm">
-          <textarea id="promptInput" rows="1" placeholder="Escribe tu pregunta académica..." maxlength="2000"></textarea>
-          <div class="composer-bottom"><span><kbd>Enter</kbd> para enviar · <kbd>Shift + Enter</kbd> para nueva línea</span><button class="send-btn" type="submit" id="sendBtn" aria-label="Enviar pregunta">↑</button></div>
+          <label class="sr-only" for="promptInput">Tu pregunta</label>
+          <textarea id="promptInput" rows="1" placeholder="Escribe tu pregunta académica…" maxlength="2000"></textarea>
+          <button class="send-btn" type="submit" id="sendBtn" aria-label="Enviar pregunta"><svg><use href="#i-send"/></svg></button>
         </form>
-        <p class="disclaimer">EDUCORE AI puede cometer errores. Verifica la información académica importante con fuentes oficiales.</p>
+        <p class="disclaimer"><kbd>Enter</kbd> envía, <kbd>Shift</kbd> + <kbd>Enter</kbd> hace salto de línea. EDUCORE puede equivocarse: verifica lo importante con fuentes oficiales.</p>
       </div>
     </main>
   </div>
